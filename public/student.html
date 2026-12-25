@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmphiLink</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>AmphiLink</h1><p id="status" role="status">Entrez le code du cours</p></header>
+<main>
+  <form id="join">
+    <label for="code">Code à 6 chiffres</label>
+    <input id="code" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required>
+    <button class="primary">Rejoindre</button>
+  </form>
+  <div id="course" hidden>
+    <button id="listen" class="primary" aria-pressed="false">Écouter</button>
+    <p class="hint">Avec des écouteurs, surtout depuis le couloir. Dans la salle, le son arrive en léger retard.</p>
+    <div class="row">
+      <button id="replay" disabled>−30 s</button>
+      <button id="live" disabled>Direct</button>
+    </div>
+    <h2>Notes du professeur</h2>
+    <ol id="notes" aria-live="polite"></ol>
+    <h2>Je n'entends pas</h2>
+    <p class="hint">Touchez votre place. Le signal est anonyme.</p>
+    <div class="row" id="zones">
+      <button data-zone="front">Devant</button>
+      <button data-zone="middle">Milieu</button>
+      <button data-zone="back">Fond</button>
+      <button data-zone="corridor">Couloir</button>
+    </div>
+    <p id="feedback" role="status"></p>
+  </div>
+</main>
+<script type="module" src="student.js"></script>
+</body>
+</html>

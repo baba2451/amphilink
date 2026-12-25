@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmphiLink – Professeur</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="wide">
+<header><h1>AmphiLink</h1><p id="status" role="status">Connexion…</p></header>
+<main class="columns">
+  <section>
+    <button id="toggle" class="primary" disabled>Démarrer le cours</button>
+    <label for="level">Niveau du micro</label>
+    <meter id="level" min="0" max="1" high="0.9"></meter>
+    <p class="hint">La voix est diffusée sur le réseau local. Seules les 60 dernières secondes restent en mémoire, puis elles sont effacées.</p>
+    <form id="note-form">
+      <label for="note">Écrire un point important aux étudiants</label>
+      <textarea id="note" rows="3" maxlength="500"></textarea>
+      <button>Envoyer</button>
+    </form>
+    <h2>« Je n'entends pas » (dernière minute)</h2>
+    <dl id="zones">
+      <div><dt>Devant</dt><dd data-zone="front">0</dd></div>
+      <div><dt>Milieu</dt><dd data-zone="middle">0</dd></div>
+      <div><dt>Fond</dt><dd data-zone="back">0</dd></div>
+      <div><dt>Couloir</dt><dd data-zone="corridor">0</dd></div>
+    </dl>
+  </section>
+  <section class="join">
+    <h2>Rejoindre le cours</h2>
+    <div id="qr"></div>
+    <p>Code : <strong id="code"></strong></p>
+    <p id="url"></p>
+    <p><span id="connected">0</span> connectés, <span id="listening">0</span> à l'écoute</p>
+  </section>
+</main>
+<script type="module" src="teacher.js"></script>
+</body>
+</html>
